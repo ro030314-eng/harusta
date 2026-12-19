@@ -210,13 +210,11 @@ header nav button.active{color:var(--ink)}header nav button.active:after{backgro
 @keyframes hiPal{0%,100%{transform:rotate(0)}32%{transform:translateY(-7%) rotate(-7deg)}62%{transform:rotate(6deg)}}
 @keyframes drift{to{transform:translateX(38px)}}
 @keyframes tide{to{transform:translate(13px,2px);opacity:.55}}
-@keyframes wavePal{0%,82%,100%{transform:rotate(0)}88%{transform:rotate(-12deg)}95%{transform:rotate(7deg)}}
 @media(prefers-reduced-motion:no-preference){
  .travelScene .cloud{animation:drift 14s ease-in-out infinite alternate}
  .travelScene .pTide{animation:tide 5s ease-in-out infinite alternate}
  .petBtn .travelPal{animation:bobPal 3.7s ease-in-out infinite;transform-origin:50% 92%}
  .petBtn.jumping .travelPal{animation:hiPal .7s ease}
- .petBtn .wave{animation:wavePal 5.5s ease-in-out infinite;transform-origin:255px 205px}
 }
 @media(hover:hover){
  .ticketRow button:hover,.subport:hover,.stepDoor:hover,.pWard button:hover,.travelCards button:hover,.depart:hover,.dressBtn:hover{transform:translateY(-3px);filter:brightness(1.025)}
@@ -298,6 +296,34 @@ header nav button.active{color:var(--ink)}header nav button.active:after{backgro
 @media(max-width:530px){
  .travelScene.geared:not(.miniScene) .petBtn{height:79%;bottom:7.2%;right:4.5%}
  .travelScene.geared:not(.miniScene) .dressBtn{top:4%;padding:5px 7px}
+}
+.travelPal.cutout{overflow:visible}
+.decalPaper{display:none}
+.travelScene .decalPaper{display:inline}
+.travelScene .cutout{filter:drop-shadow(0 4px 0 #22355733)}
+.travelScene .petBtn{width:39%;right:10.6%;height:79%;bottom:12%}
+.travelScene .palShadow{width:22%;right:19%;bottom:10%;height:4.5%;background:#18465c3a}
+.travelScene.geared:not(.miniScene) .petBtn{height:77%;bottom:12.5%}
+.miniScene .petBtn{width:46%;right:27%;height:92%;bottom:9%}
+.miniScene .palShadow{width:29%;right:35.5%;bottom:7%}
+.pWard .travelPal.cutout{width:94px;margin:3px auto 9px}
+.resultPal .travelPal.cutout{width:104px;margin:0 auto 8px}
+.travelPal.gear0,.travelPal.gear2{position:relative;top:-6px}
+.petBtn .travelPal.gear0,.petBtn .travelPal.gear2{position:absolute;top:auto;bottom:6%}
+@media(max-width:925px){
+.travelScene:not(.miniScene) .petBtn,.travelScene.geared:not(.miniScene) .petBtn{width:44%;right:6%}
+.travelScene:not(.miniScene) .palShadow{right:16%;width:24%}
+}
+@media(max-width:760px){
+.travelScene:not(.miniScene) .petBtn,.travelScene.geared:not(.miniScene) .petBtn{width:44%;right:5%}
+.travelScene:not(.miniScene) .palShadow{right:14.5%;width:25%;bottom:12%}
+.pWard .travelPal.cutout{width:78px;margin:3px auto 6px}
+}
+@media(max-width:530px){
+.travelScene:not(.miniScene) .petBtn,.travelScene.geared:not(.miniScene) .petBtn{width:46%;right:3%;height:72%;bottom:15%}
+.travelScene:not(.miniScene) .palShadow{right:13.5%;bottom:13%}
+.miniScene .petBtn{width:56%;right:22%}
+.miniScene .palShadow{width:34%;right:33%}
 }
 </style></head><body><header id="header"></header><div id="warning" role="status"></div><main id="main"></main><div id="cheer" role="status" aria-live="polite" hidden></div><script>
 'use strict';
@@ -1338,17 +1364,22 @@ const newGear=[
 ]
 const hatNames=accessories.concat(newGear.slice(1).map(v=>v[0]))
 const hatPaths=gearArt.concat(newGear.slice(1).map(v=>v[2]))
-function pal(m=0,h=0,small=false){
- const f=face(m).replace('<svg ','<svg width="267" height="215" x="0" y="0" ')
- return '<svg class="travelPal" aria-hidden="true" viewBox="0 -46 340 388" preserveAspectRatio="xMidYMax meet" xmlns="http://www.w3.org/2000/svg"><g fill="none" stroke="#172740" stroke-width="6" stroke-linecap="round" stroke-linejoin="round">'+
- '<g fill="#ff735e"><path d="M117 230 107 277Q74 273 68 297L124 305 137 260" /><path d="M198 242 209 289 257 287Q258 265 226 267L219 225"/><path d="M68 297l55 8-1 10-57-9zM207 289l51-3 1 10-52 3Z" fill="#fff"/></g>'+
- '<path d="M99 210Q64 218 63 255Q49 268 37 250Q18 212 73 183" fill="#fff"/><path d="M55 166Q13 152 17 227Q24 244 54 231L76 166Z" fill="#f16048"/>'+
- '<path d="M56 123C63 36 159 12 222 50Q283 82 269 176Q265 246 212 255C122 275 37 253 56 123Z" fill="#fffef8"/>'+
- '<path d="M61 191Q97 253 191 244Q253 240 267 186Q254 245 211 253Q77 275 61 191Z" fill="#dae5ef" stroke="none"/>'+
- '<g transform="translate(62 67)scale(.775)rotate(-4 140 107)"><g fill="#ffb2a3" stroke="none"><ellipse cx="102" cy="130" rx="17" ry="9"/><ellipse cx="213" cy="125" rx="17" ry="9"/></g>'+f+'</g>'+
- '<path d="M71 105Q24 138 58 212L77 201Q56 156 85 114Z" fill="#ffb92c" stroke-width="4"/>'+
- '<g class="wave"><path d="M259 193Q284 191 283 155Q294 130 312 150Q324 167 300 204Q276 234 249 215" fill="#fff"/><g transform="translate(297 152) rotate(16)" stroke-width="4"><path d="M-11-60 0-90 11-60V44H-11Z" fill="#ffdd47"/><path d="M-11-60 0-90 11-60Z" fill="#ffe7c6"/><path d="M-4-79 0-90 4-79Z" fill="#182744"/><path d="M0-54V25" stroke="#f49e33"/><rect x="-11" y="28" width="22" height="20" fill="#ff8c97" rx="3"/><path d="M-12 28H12V20H-12Z" fill="#fff"/></g><path d="M274 161Q279 140 292 137Q314 130 316 147Q320 173 290 172" fill="#fff"/></g>'+
- '<g transform="translate(9 10) rotate(1 164 63)" stroke-width="5">'+(hatPaths[h]||'')+'</g></g></svg>'
+function pal(m=0,h=0){
+ let ink=face(m).replace(/^<svg[^>]*>/,'').replace(/<\/svg>$/,'')
+ const fit=['','translate(10 -5)','', 'translate(14 1)','', 'translate(16 -10)','translate(15 -4)','translate(25 -6)','translate(14 -10)','translate(15 -14)','translate(13 -6)','translate(13 -6)']
+ let piece=hatPaths[h]||''
+ if(h===2)piece='<g transform="rotate(-2 177 116)" fill="#95ddff33" stroke-width="5"><circle cx="146" cy="116" r="28"/><circle cx="211" cy="116" r="28"/><path d="M174 114Q178 110 183 114M119 111 99 103M239 112 247 109" fill="none"/></g>'
+ if(h===4)piece='<path d="M84 131C79-13 268-22 272 116" stroke-width="12" fill="none"/><rect x="68" y="110" width="32" height="60" rx="14" fill="#b498ff"/><rect x="258" y="100" width="32" height="59" rx="14" fill="#b498ff"/>'
+ const accent=m===3||m===5||m===7
+ if(accent&&(h===4||h===2)){
+  const offset=h===4?({3:'-222 -49',5:'-230 -22',7:'-215 -50'})[m]:'11 0'
+  ink=ink.replace(/<path (?=[^>]+\/>$)/,'<path transform="translate('+offset+')" ')
+ }
+ const card='<path class="decalPaper" fill="#fffefa" d="M26 198Q24 191 39 166Q53 143 70 159Q77 78 91 55Q99 44 136 44L249 38Q269 37 270 54Q270 68 253 74Q261 90 261 123Q261 180 223 209Q176 247 122 205L105 189Q101 239 81 239Q68 239 54 209Q33 218 26 198Z"/>'+
+ (accent&&h===4?'<path class="decalPaper" fill="#fffefa" d="M19 76Q19 37 53 41L107 55 83 104Q17 124 19 76Z"/>':accent?'<path class="decalPaper" fill="#fffefa" d="M234 123Q237 83 266 71Q290 61 296 94Q302 119 280 121Q282 179 244 155Z"/>':'')
+ return '<svg aria-hidden="true" class="travelPal cutout gear'+h+'" viewBox="0 -60 316 320" xmlns="http://www.w3.org/2000/svg"><g stroke-linejoin="round" stroke-linecap="round">'+
+ card+'<g stroke="#101114" stroke-width="10.8" fill="none">'+ink+'</g>'+
+ '<g transform="'+fit[h]+'" stroke="#172740" stroke-width="5" fill="none">'+piece+'</g></g></svg>'
 }
 function trainArt(){
  return '<svg aria-hidden="true" class="express" viewBox="0 0 98 80" stroke="#172740" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round"><path d="M27 59 20 75m46-16 9 16M12 74h70" fill="none"/><path d="M31 13 40 2h20l6 11" fill="#ffdd50"/><rect x="15" y="10" width="65" height="55" rx="12" fill="#47c996"/><rect x="22" y="21" width="51" height="22" rx="4" fill="#c4f5ff"/><path d="M15 51h65M47 21v22" fill="none"/><g fill="#ffdf59"><circle cx="28" cy="55" r="5"/><circle cx="67" cy="55" r="5"/></g><path d="m29 34 6-6m23 9 8-9" stroke="white"/><path d="M40 16h15" stroke-width="4"/></svg>'
